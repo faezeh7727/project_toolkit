@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+CC{
+  color: #e6e6e7;
+}
+
+@theme {
+  --color-primary: #4C5FFF;
+  --color-secondary:#878787 ;
+  --color-background:#e6e6e7 ;
+
+  --font-vazir: "Vazirmatn", sans-serif;
+
+  --radius-card: 20px;
+}
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("../src/assets/fonts/Vazirmatn-Regular.woff2") format("woff2");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("../src/assets/fonts/Vazirmatn-Bold.woff2") format("woff2");
+  font-weight: 700;
+}
+
+:root {
+  direction: rtl;
+}
+
+body {
+  font-family: "Vazirmatn", sans-serif;
+  background: var(--color-background);
+}
