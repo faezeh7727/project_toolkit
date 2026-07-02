@@ -5,8 +5,16 @@ import { useDispatch, useSelector } from "react-redux";
 import { GetProjects } from "../features/projects/projectsSlice";
 import ProjectItem from "./ProjectItems";
 export default function ProjectList() {
-  const { loading, error, projects, statusFilter, sortBy } = useSelector(
-    (state) => state.projects);
+  const {
+    loading,
+    error,
+    projects,
+    bookmarks,
+    statusFilter,
+    sortBy,
+    categoryFilter,
+    showBookmarks,
+  } = useSelector((state) => state.projects);
 
   const dispatch = useDispatch();
 
@@ -23,7 +31,7 @@ export default function ProjectList() {
     );
   }
 
-  // مرتب سازی
+  // sort
   filteredProjects.sort((a, b) => {
     if (sortBy === "newest") {
       return new Date(b.createdAt) - new Date(a.createdAt);
@@ -31,6 +39,22 @@ export default function ProjectList() {
 
     return new Date(a.createdAt) - new Date(b.createdAt);
   });
+
+  //categoryFilter
+
+  if (categoryFilter !== "all") {
+    filteredProjects = filteredProjects.filter(
+      (project) => project.category.title === categoryFilter,
+    );
+  }
+
+  //show bookmarks
+
+  if (showBookmarks) {
+    filteredProjects = filteredProjects.filter((project) =>
+      bookmarks.includes(project.id),
+    );
+  }
 
   return (
     <div className=" px-2">
@@ -59,6 +83,12 @@ export default function ProjectList() {
               <tr>
                 <td colSpan={5} className="text-center p-4 text-red-500">
                   {error}
+                </td>
+              </tr>
+            : filteredProjects.length === 0 ?
+              <tr>
+                <td colSpan={5} className="text-center p-5 text-gray-500">
+                  پروژه ذخیره شده‌ای وجود ندارد.
                 </td>
               </tr>
             : filteredProjects.map((project) => (

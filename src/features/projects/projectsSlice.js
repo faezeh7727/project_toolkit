@@ -21,10 +21,13 @@ export const GetProjects = createAsyncThunk(
 
 const initialState = {
   loading: false,
+  showBookmarks: false,
   error: null,
   projects: [],
+  bookmarks: [],
   statusFilter: "all",
   sortBy: "newest",
+  categoryFilter: "all",
 };
 
 const ProjectReducer = createSlice({
@@ -37,6 +40,21 @@ const ProjectReducer = createSlice({
 
     setSortBy(state, action) {
       state.sortBy = action.payload;
+    },
+    setCategoryFilter(state, action) {
+      state.categoryFilter = action.payload;
+    },
+    toggleBookmark(state, action) {
+      const id = action.payload;
+
+      if (state.bookmarks.includes(id)) {
+        state.bookmarks = state.bookmarks.filter((item) => item !== id);
+      } else {
+        state.bookmarks.push(id);
+      }
+    },
+    setShowBookmarks(state, action) {
+      state.showBookmarks = action.payload;
     },
   },
   extraReducers: (builder) => {
@@ -59,6 +77,7 @@ const ProjectReducer = createSlice({
   },
 });
 
-export const { setStatusFilter, setSortBy } = ProjectReducer.actions;
+export const { setStatusFilter, setSortBy, setCategoryFilter,setShowBookmarks,toggleBookmark } =
+  ProjectReducer.actions;
 
 export default ProjectReducer.reducer;
